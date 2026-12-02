@@ -60,7 +60,7 @@ def main():
     now = time.time()
     json.dump({'updated': int(now), 'platform': c['platform'].upper(), 'count': len(prices), 'samples': len(H['pubs']), 'snipes': snipes, 'top': top, 'cfg': c}, open(os.path.join(DATA, 'data.json'), 'w'), ensure_ascii=False)
     new = [s for s in snipes if now - sent.get(str(s['id']), 0) > c['realert_hours'] * 3600][:c['max_alerts']]
-    lines = [f"🎯 {s['name']} ({s['ovr']}) {s['rarity']}\nالسعر الحالي: {fmt(s['price'])} | المتوسط: {fmt(s['prev'])} ({s['chg']}%)\nربح محتمل بعد الضريبة: {fmt(s['profit'])}" for s in new]
+    lines = [f"🎯 {s['name']} ({s['ovr']})\nاشتري بـ: {fmt(s['price'])}\nبيع بـ: {fmt(s['prev'])}\nالربح بعد الضريبة: {fmt(s['profit'])}" for s in new]
     open(os.path.join(DATA, 'alerts.txt'), 'w').write('\n\n'.join(lines))
     for s in new: sent[str(s['id'])] = now
     json.dump(sent, open(os.path.join(DATA, 'alerted.json'), 'w'))
