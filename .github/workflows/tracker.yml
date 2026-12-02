@@ -17,11 +17,6 @@ jobs:
           git fetch --depth=1 origin data 2>/dev/null && for f in history.json meta.json alerted.json; do git show origin/data:$f > data/$f 2>/dev/null || rm -f data/$f; done || true
       - name: collect
         run: python3 collector.py
-      - name: telegram alerts
-        env:
-          TG_TOKEN: ${{ secrets.TG_TOKEN }}
-          TG_CHAT: ${{ secrets.TG_CHAT }}
-        run: python3 notify.py
       - name: publish data branch
         run: |
           cd data
